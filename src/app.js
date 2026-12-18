@@ -1,6 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import connectDB from './config/db.js';
+import authRoutes from './routes/authRoutes.js';
 
 dotenv.config();
 
@@ -14,6 +15,8 @@ app.use(express.static('public'));
 app.get('/api/health', (req, res) => {
     res.json({ estado: 'OK', mensaje: 'Cookies Health API operativa'});
 });
+
+app.use('/api/auth', authRoutes);
 
 connectDB().then(() => {
     app.listen(PORT, () => {
