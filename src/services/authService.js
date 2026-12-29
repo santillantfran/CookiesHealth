@@ -63,3 +63,4 @@ const generarToken = (usuarioId) => {
         expiresIn: '7d'
     });
 };
+

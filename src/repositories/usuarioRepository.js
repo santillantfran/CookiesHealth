@@ -12,3 +12,10 @@ export const crear = async (datosUsuario) => {
     const nuevoUsuario = new Usuario(datosUsuario);
     return await nuevoUsuario.save();
 };
+
+export const actualizarPorId = async (id, datos) => {
+    return await Usuario.findByIdAndUpdate(id, datos, {
+        new: true,
+        runValidators: true,
+    }).select('-password');
+};

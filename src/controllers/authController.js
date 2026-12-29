@@ -19,10 +19,3 @@ export const login = async (req , res) => {
         res.status(status).json({ error: error.message });
     }
 };
-
-export const obtenerPerfil = (req, res) => {
-    res.status(200).json({
-        mensaje: 'Acceso autorizado',
-        usuarioId: req.usuarioId,
-    });
-};
